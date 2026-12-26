@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7d8eb">
+  <title>A Surprise for My Paglu 💗</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/secret.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true" id="ambient"></div>
+
+  <header class="top-controls">
+    <button class="sound-toggle" id="soundToggle" type="button" aria-label="Toggle music">♫ <span>Music</span></button>
+  </header>
+
+  <main id="app">
+    <!-- 1. LOADING SCREEN -->
+    <section class="screen active theme-purple" id="loadingScreen" aria-label="Loading surprise">
+      <div class="loading-heart">♥</div>
+      <h1>Preparing a little surprise for you...</h1>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <p class="progress-label"><span id="progressNumber">0</span>%</p>
+    </section>
+
+    <!-- 2. NAME ENTRY -->
+    <section class="screen theme-purple" id="nameScreen">
+      <div class="eyebrow">A little question before the magic ✨</div>
+      <h1>Before we begin, what should I call you?</h1>
+      <p class="subtitle">Type your nick-name what i use to call you, birthday girl. 💗</p>
+      <form id="nameForm" class="center-form">
+        <input id="guestName" type="text" maxlength="28" placeholder="Your lovely name..." autocomplete="off" required>
+        <button class="primary-btn" type="submit">Continue <span>♡</span></button>
+      </form>
+    </section>
+
+    <!-- 3. BIRTHDAY SCENE -->
+    <section class="screen theme-purple" id="birthdayScreen">
+      <div class="eyebrow">A tiny birthday moment</div>
+      <h1 class="personal-greeting" id="personalGreeting">Something special is here for you...</h1>
+      <div class="character-stage birthday-stage">
+        <div class="character dudu" aria-label="Original brown bear character">
+          <div class="ear ear-left"></div><div class="ear ear-right"></div>
+          <div class="head"><span class="eye eye-left"></span><span class="eye eye-right"></span><span class="muzzle"></span><span class="smile"></span></div>
+          <div class="body"></div><div class="arm arm-left"></div><div class="arm arm-right"></div>
+          <div class="leg leg-left"></div><div class="leg leg-right"></div>
+          <span class="character-name">Dudu</span>
+        </div>
+        <div class="character bubu" id="bubuCharacter" aria-label="Original grey panda character">
+          <div class="ear ear-left"></div><div class="ear ear-right"></div>
+          <div class="head"><span class="eye eye-left"></span><span class="eye eye-right"></span><span class="muzzle"></span><span class="smile"></span></div>
+          <div class="body"></div><div class="arm arm-left"></div><div class="arm arm-right"></div>
+          <div class="leg leg-left"></div><div class="leg leg-right"></div>
+          <div class="cake"><span class="candle">🕯️</span><span class="cake-top">•••</span><span class="cake-base"></span></div>
+          <span class="character-name">Bubu</span>
+        </div>
+      </div>
+      <div class="speech" id="birthdaySpeech">Bubu has a little surprise for Dudu...</div>
+      <h2 class="birthday-line hidden" id="birthdayLine">Happy Birthday, My Love!🎀 💗</h2>
+      <button class="primary-btn hidden" id="birthdayContinue" type="button">Continue <span>♡</span></button>
+    </section>
+
+    <!-- 4. GIFT -->
+    <section class="screen theme-pink" id="giftScreen">
+      <div class="eyebrow">Wait... there's more!</div>
+      <h1>Your birthday surprise isn't over yet, <span class="name-slot">my love</span>!</h1>
+      <p class="subtitle">Bubu and Dudu saved something special. Tap the gift! 🎁</p>
+      <button class="gift-button" id="giftButton" type="button" aria-label="Open birthday gift">
+        <span class="gift-bow">✧</span><span class="gift-box">🎁</span><span class="gift-glow"></span>
+      </button>
+      <p class="hint">A little magic is waiting inside...</p>
+    </section>
+
+    <!-- 5. PUBLIC GALLERY -->
+    <section class="screen theme-pink" id="galleryScreen">
+      <div class="eyebrow">A few moments of you</div>
+      <h1>Your smile, my favourite view. 💗</h1>
+      <div class="photo-viewer">
+        <img id="galleryPhoto" src="assets/images/gallery/photo-01.jpeg" alt="Birthday gallery photo">
+        <div class="photo-placeholder" id="galleryPlaceholder">Your photo will appear here ♡</div>
+        <span class="photo-count" id="galleryCount">1 / 15</span>
+      </div>
+      <div class="gallery-arrows">
+        <button class="round-btn" id="previousPhoto" type="button" aria-label="Previous photo">←</button>
+        <button class="round-btn" id="nextPhoto" type="button" aria-label="Next photo">→</button>
+      </div>
+      <p class="gallery-message" id="galleryMessage">Every picture tells a story, but you are my favourite story. ❤️</p>
+      <button class="primary-btn hidden" id="galleryContinue" type="button">Continue <span>♡</span></button>
+    </section>
+
+
+
+<!-- OUR LOVE CONSTELLATION -->
+<section class="screen theme-night" id="constellationScreen">
+
+  <div class="eyebrow">A little piece of our universe ✨</div>
+
+  <h1>Our Love Constellation</h1>
+
+  <p class="constellation-intro">
+    Every star holds a little piece of my heart.
+    Touch a star to discover a message. ❤️
+  </p>
+
+  <div class="star-sky">
+
+    <button class="love-star star-one" data-message="You came into my life and made ordinary days feel special. ❤️">✦</button>
+
+    <button class="love-star star-two" data-message="Your smile is one of my favourite things in this world. 🌸">✦</button>
+
+    <button class="love-star star-three" data-message="Even a small conversation with you can make my day better. 💗">✦</button>
+
+    <button class="love-star star-four" data-message="No matter how far apart we are, you always have a place in my heart. 🌙">✦</button>
+
+    <button class="love-star star-five" data-message="I hope we create countless beautiful memories together. ✨">✦</button>
+
+    <div class="constellation-message" id="constellationMessage">
+      Choose a glowing star ⭐
+    </div>
+
+  </div>
+
+  <button class="primary-btn" id="constellationContinue" type="button">
+    Continue ♡
+  </button>
+
+</section>
+
+
+    <!-- 6. LOVE LETTER -->
+    <section class="screen theme-cream" id="letterScreen">
+      <div class="eyebrow">A letter from my heart</div>
+      <h1>Something I want you to read...</h1>
+      <button class="envelope" id="openLetter" type="button" aria-label="Open love letter">
+        <span class="envelope-flap"></span><span class="envelope-heart">♥</span>
+      </button>
+      <article class="letter-paper hidden" id="letterPaper">
+        <p class="letter-to">To my favourite person, <span class="name-slot">Paglu</span> ❤️</p>
+        <p id="letterText"></p>
+        <p class="letter-sign">Always yours,<br>Someone who loves you ❤️</p>
+      </article>
+      <button class="primary-btn hidden" id="letterContinue" type="button">Continue <span>♡</span></button>
+    </section>
+
+    <!-- 7. SECRET PASSWORD -->
+    <section class="screen theme-night" id="passwordScreen">
+      <div class="lock-icon">🔐</div>
+      <div class="eyebrow">A little secret is waiting just for you...</div>
+      <h1>Only you can open this little world.</h1>
+      <form id="passwordForm" class="center-form">
+        <input id="secretInput" type="password" placeholder="Enter our secret password" autocomplete="off" required>
+        <button class="primary-btn" type="submit">Unlock my heart ♥</button>
+      </form>
+      <p class="form-feedback" id="passwordFeedback" aria-live="polite"></p>
+    </section>
+
+    <!-- 8. PRIVATE MEMORIES -->
+    <section class="screen theme-cream" id="memoriesScreen">
+      <div class="eyebrow">Our little collection</div>
+      <h1>Ten little pieces of us. ❤️</h1>
+      <p class="subtitle">Tap each card to open a memory.</p>
+      <div class="memory-grid" id="memoryGrid"></div>
+      <button class="secondary-btn" id="memoriesBack" type="button">← Back</button>
+      <button class="primary-btn" id="memoriesContinue" type="button">Continue <span>♡</span></button>
+    </section>
+
+
+<!-- 9. VIDEO MEMORIES -->
+<section class="screen theme-cream" id="videoScreen">
+
+  <div class="eyebrow">Our memories in motion</div>
+
+  <h1>Our Little Video Moments 🎬</h1>
+
+  <p class="subtitle">
+    Sixteen little moments, a lifetime of memories. ❤️
+  </p>
+
+  <div class="video-memories">
+    <div class="video-grid">
+
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="assets/videos/video-1.mp4" type="video/mp4">
+        </video>
+        <h3>A Moment to Remember ❤️</h3>
+      </div>
+
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="assets/videos/video-02.mp4" type="video/mp4">
+        </video>
+        <h3>My Favourite Memories 💗</h3>
+      </div>
+
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="assets/videos/video-03.mp4" type="video/mp4">
+        </video>
+        <h3>Forever in My Heart 🥹</h3>
+      </div>
+
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="assets/videos/video-04.mp4" type="video/mp4">
+        </video>
+        <h3>Little Moments, Big Love 💕</h3>
+      </div>
+
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="assets/videos/video-05.mp4" type="video/mp4">
+        </video>
+        <h3>Us, Always and Forever 🌷</h3>
+      </div>
+
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="assets/videos/video-06.mp4" type="video/mp4">
+        </video>
+        <h3>A Memory I'll Never Forget 💞</h3>
+      </div>
+      
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="assets/videos/video-07.mp4" type="video/mp4">
+        </video>
+        <h3>Some moments are precious to capture. 🌷</h3>
+      </div>
+      
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="assets/videos/video-08.mp4" type="video/mp4">
+        </video>
+        <h3>Little clips, endless love, and countless smiles.💗</h3>
+      </div>
+      
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="assets/videos/video-09.mp4" type="video/mp4">
+        </video>
+        <h3>Just two hearts creating a lifetime of memories.</h3>
+      </div>
+
+      
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="assets/videos/video-10.mp4" type="video/mp4">
+        </video>
+        <h3>The best part of my memories is that you're in them.</h3>
+      </div>
+
+      
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="assets/videos/video-11.mp4" type="video/mp4">
+        </video>
+        <h3>I wish I could pause time whenever I'm with you.</h3>
+      </div>
+
+      
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="assets/videos/video-12.mp4" type="video/mp4">
+        </video>
+        <h3>These aren't just videos; they're pieces of my happiness.</h3>
+      </div>
+
+      
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="assets/videos/video-13.mp4" type="video/mp4">
+        </video>
+        <h3>Who needs comedy when I have you? 🤣</h3>
+      </div>
+      
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="assets/videos/video-14.mp4" type="video/mp4">
+        </video>
+        <h3>Drama Queen 👑🎭</h3>
+      </div>
+
+      
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="assets/videos/video-15.mp4" type="video/mp4">
+        </video>
+        <h3>My Little Criminal 🚨❤️</h3>
+      </div>
+
+
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="assets/videos/video-16.mp4" type="video/mp4">
+        </video>
+        <h3>Madam's Dance Performance 💃😂</h3>
+      </div>
+
+    </div>
+  </div>
+
+  <p class="video-ending">
+    Every little moment with you is precious. 💕
+  </p>
+
+  <button class="secondary-btn" id="videoBack" type="button">
+    ← Back
+  </button>
+
+  <button class="primary-btn" id="videoContinue" type="button">
+    Continue <span>♡</span>
+  </button>
+
+</section>
+
+
+
+    <!-- 10. SECRET MESSAGES -->
+    <section class="screen theme-purple" id="messagesScreen">
+      <div class="eyebrow">Little notes, just for you</div>
+      <h1>Open a tiny envelope 💌</h1>
+      <div class="message-grid" id="messageGrid"></div>
+      <button class="secondary-btn" id="messagesBack" type="button">← Back</button>
+      <button class="primary-btn" id="messagesContinue" type="button">One last surprise <span>♡</span></button>
+    </section>
+
+    <!-- 11. FINAL SURPRISE -->
+    <section class="screen theme-night" id="finalScreen">
+      <div class="final-hug" aria-hidden="true">💐🎂💐</div>
+      <div class="eyebrow">And finally...</div>
+      <h1 id="finalGreeting">I am always With you Bebe 🎀. </h1>
+      <p class="final-message" id="finalMessage">No matter how many birthdays come and go, I hope I get to make you smile in every one of them. You mean more to me than words can ever explain. Happy birthday, my Paglu. ❤️</p>
+      <p class="made-with-love">Made with Love ❤️</p>
+      <button class="primary-btn" id="replayButton" type="button">↻ Replay Our Surprise</button>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="memoryModal" role="dialog" aria-modal="true" aria-labelledby="memoryTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeMemory" type="button" aria-label="Close">×</button>
+      <img id="memoryPhoto" src="" alt="A private memory">
+      <div class="photo-placeholder" id="memoryPhotoPlaceholder">Add your memory photo here ♡</div>
+      <h2 id="memoryTitle">A little memory</h2>
+      <p id="memoryDescription"></p>
+    </div>
+  </div>
+
+  <audio id="backgroundMusic" loop preload="none">
+    <!-- Add your licensed music file path here, e.g. assets/audio/romantic-music.mp3 -->
+    <source src="assets/audio/b.mp3" type="audio/mpeg">
+  </audio>
+</body>
+</html>
